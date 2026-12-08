@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubly — Dub any video in your browser</title>
+<meta name="description" content="Offline AI video dubbing. Whisper + translation + speech, all running on your GPU via WebGPU. Nothing is uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="nav">
+  <div class="logo"><span class="mark"></span>Dubly</div>
+  <div class="badges">
+    <span class="pill" id="gpuBadge">Checking GPU…</span>
+    <span class="pill ghost">100% on-device · nothing uploaded</span>
+  </div>
+</header>
+
+<main>
+  <!-- Hero + dropzone -->
+  <section id="hero" class="hero">
+    <h1>Dub any video into<br><span class="grad">another language.</span></h1>
+    <p class="sub">Transcribe, translate and re-voice in your browser. No account, no upload, no per-minute fees.</p>
+    <label class="drop" id="drop">
+      <input id="file" type="file" accept="video/*,audio/*" hidden>
+      <div class="drop-icon">⬆</div>
+      <b>Drop a video here</b>
+      <span>or click to browse · MP4, MOV, WebM</span>
+    </label>
+  </section>
+
+  <!-- Studio -->
+  <section id="studio" class="studio" hidden>
+    <div class="col left">
+      <div class="card player">
+        <video id="video" playsinline controls></video>
+        <audio id="dub" hidden></audio>
+        <div class="player-bar">
+          <div class="seg" id="mix">
+            <button data-mode="orig" class="on">Original</button>
+            <button data-mode="dub" disabled>Dubbed</button>
+          </div>
+          <span class="muted" id="fname"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Target language</h3>
+        <div class="chips" id="langs"></div>
+        <h3>Transcription quality</h3>
+        <div class="seg wide" id="models">
+          <button data-m="tiny">Fast</button>
+          <button data-m="base" class="on">Balanced</button>
+          <button data-m="small">Best</button>
+        </div>
+        <button class="cta" id="go">✨ Dub video</button>
+        <ol class="steps" id="steps">
+          <li data-s="transcribe"><i></i><span>Transcribe</span><em></em></li>
+          <li data-s="translate"><i></i><span>Translate</span><em></em></li>
+          <li data-s="voice"><i></i><span>Generate voice</span><em></em></li>
+          <li data-s="mix"><i></i><span>Mix &amp; sync</span><em></em></li>
+        </ol>
+        <div class="bar"><div id="barfill"></div></div>
+        <p class="muted small" id="status">First run downloads the models (~150–400 MB), then they're cached.</p>
+      </div>
+    </div>
+
+    <div class="col right">
+      <div class="card script">
+        <div class="script-head">
+          <h3>Script</h3>
+          <div class="actions">
+            <button class="ghost-btn" id="revoice" disabled>↻ Re-voice edits</button>
+            <button class="ghost-btn" id="dlAudio" disabled>⬇ Audio</button>
+            <button class="ghost-btn primary" id="dlVideo" disabled>⬇ Video</button>
+          </div>
+        </div>
+        <div id="lines" class="lines"><p class="muted empty">Your dubbed script appears here. Edit any line, then hit “Re-voice edits”.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Dubly · Whisper · OPUS-MT · MMS-TTS · runs locally via <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> + WebGPU</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
